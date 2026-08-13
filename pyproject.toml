@@ -1,0 +1,66 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "beekeeping-apiculture-advisor"
+version = "1.0.0"
+description = "Evidence-based beekeeping & apiculture management advisor skill (registry-based multi-advisor runtime)."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Beekeeping Apiculture Advisor Contributors" }]
+keywords = ["beekeeping", "apiculture", "honeybee", "varroa", "ipm", "agent", "skill", "claude-skill"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: End Users/Desktop",
+    "Topic :: Scientific/Engineering :: Agriculture",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+dependencies = []
+
+[project.optional-dependencies]
+llm = ["httpx>=0.27"]
+validation = ["jsonschema>=4.21"]
+logging = ["python-json-logger>=2.0"]
+dev = ["pytest>=7", "ruff>=0.4", "mypy>=1.10"]
+
+[project.scripts]
+beekeep-advisor = "beekeep_advisor.__main__:main"
+
+[tool.setuptools]
+packages = ["beekeep_advisor", "beekeep_advisor.advisors", "beekeep_advisor.tools"]
+
+[tool.setuptools.package-data]
+beekeep_advisor = []
+
+[project.urls]
+Homepage = "https://example.com/beekeeping-apiculture-advisor"
+Repository = "https://example.com/beekeeping-apiculture-advisor"
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+extend-exclude = ["tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.9"
+ignore_missing_imports = true
+warn_unused_ignores = true
+check_untyped_defs = true
+files = ["beekeep_advisor"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

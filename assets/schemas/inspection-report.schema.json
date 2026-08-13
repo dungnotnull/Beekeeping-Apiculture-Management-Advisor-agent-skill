@@ -1,0 +1,97 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "inspection-report.schema.json",
+  "title": "Hive Inspection Report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["hive_id", "date", "weather", "population", "brood", "queen", "stores", "health_screen", "trend", "actions"],
+  "properties": {
+    "hive_id": {"type": "string"},
+    "date": {"type": "string", "format": "date"},
+    "weather": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["temp_c"],
+      "properties": {
+        "temp_c": {"type": "number"},
+        "conditions": {"type": "string"},
+        "forage": {"type": "string", "enum": ["abundant", "moderate", "dearth", "unknown"]}
+      }
+    },
+    "population": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["frames_of_bees", "trend"],
+      "properties": {
+        "frames_of_bees": {"type": "number", "minimum": 0},
+        "trend": {"type": "string", "enum": ["improving", "stable", "declining", "unknown"]}
+      }
+    },
+    "brood": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["pattern_score", "frames_of_brood"],
+      "properties": {
+        "pattern_score": {"type": "string", "enum": ["excellent", "good", "fair", "poor"]},
+        "frames_of_brood": {"type": "number", "minimum": 0},
+        "eggs_present": {"type": "boolean"},
+        "larvae_present": {"type": "boolean"},
+        "capped_present": {"type": "boolean"}
+      }
+    },
+    "queen": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status"],
+      "properties": {
+        "status": {"type": "string", "enum": ["seen_mated", "inferred_from_eggs", "queenless", "virgin", "unknown"]},
+        "marked": {"type": "boolean"},
+        "mark_color": {"type": ["string", "null"]},
+        "queen_cells": {"type": "string", "enum": ["none", "cups_only", "charged", "ripe_capped", "unknown"]}
+      }
+    },
+    "stores": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["honey_frames"],
+      "properties": {
+        "honey_frames": {"type": "number", "minimum": 0},
+        "nectar_frames": {"type": "number", "minimum": 0},
+        "pollen_frames": {"type": "number", "minimum": 0},
+        "adequate_for_season": {"type": "boolean"}
+      }
+    },
+    "health_screen": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["varroa_test", "disease_flags"],
+      "properties": {
+        "varroa_test": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "method": {"type": "string", "enum": ["sugar_shake", "alcohol_wash", "drop_board", "none", "unknown"]},
+            "mites_per_100_bees": {"type": ["number", "null"], "minimum": 0},
+            "mites_per_day": {"type": ["number", "null"], "minimum": 0},
+            "date": {"type": ["string", "null"]}
+          }
+        },
+        "disease_flags": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "trend": {"type": "string", "enum": ["improving", "stable", "declining", "unknown"]},
+    "actions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["action", "priority", "timing"],
+        "properties": {
+          "action": {"type": "string"},
+          "priority": {"type": "string", "enum": ["high", "medium", "low"]},
+          "timing": {"type": "string"}
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "varroa-treatment-recommendation.schema.json",
+  "title": "Varroa IPM Treatment Recommendation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["measurement", "threshold_used", "decision", "ipm_plan", "label_override_note"],
+  "properties": {
+    "measurement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["method", "season"],
+      "properties": {
+        "method": {"type": "string", "enum": ["sugar_shake", "alcohol_wash", "drop_board"]},
+        "mites_per_100_bees": {"type": ["number", "null"], "minimum": 0},
+        "mites_per_day": {"type": ["number", "null"], "minimum": 0},
+        "date": {"type": "string"},
+        "season": {"type": "string", "enum": ["spring", "summer", "late_summer_autumn", "winter", "unknown"]}
+      }
+    },
+    "threshold_used": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mites_per_100_bees", "mites_per_day", "source"],
+      "properties": {
+        "mites_per_100_bees": {"type": "number"},
+        "mites_per_day": {"type": "number"},
+        "source": {"type": "string"}
+      }
+    },
+    "decision": {"type": "string", "enum": ["treat_now", "no_treatment_monitor", "urgent_treat", "retest"]},
+    "rationale": {"type": "string"},
+    "ipm_plan": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["tier", "action", "timing"],
+        "properties": {
+          "tier": {"type": "string", "enum": ["biotechnical", "soft_acaricide", "synthetic", "monitoring"]},
+          "action": {"type": "string"},
+          "timing": {"type": "string"},
+          "rotate_mode_of_action": {"type": "boolean"}
+        }
+      }
+    },
+    "remonitor_in_days": {"type": "integer", "minimum": 7, "maximum": 60},
+    "label_override_note": {"type": "string", "minLength": 10},
+    "professional_referral": {"type": "boolean"}
+  }
+}

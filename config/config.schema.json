@@ -1,0 +1,86 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Beekeeping Advisor Skill Config",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["skill", "runtime", "llm", "router", "hooks", "feature_flags"],
+  "properties": {
+    "skill": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version", "language", "disclaimer_required"],
+      "properties": {
+        "name": {"type": "string", "minLength": 1},
+        "version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"},
+        "language": {"type": "string", "minLength": 2},
+        "disclaimer_required": {"type": "boolean"}
+      }
+    },
+    "runtime": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "max_context_tokens", "max_output_tokens", "reference_chunk_tokens", "max_references_per_turn", "log_level", "log_format"],
+      "properties": {
+        "mode": {"type": "string", "enum": ["auto", "llm", "rules", "dry_run"]},
+        "max_context_tokens": {"type": "integer", "minimum": 2048},
+        "max_output_tokens": {"type": "integer", "minimum": 256},
+        "reference_chunk_tokens": {"type": "integer", "minimum": 200},
+        "max_references_per_turn": {"type": "integer", "minimum": 1, "maximum": 12},
+        "log_level": {"type": "string", "enum": ["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"]},
+        "log_format": {"type": "string", "enum": ["json", "text"]},
+        "log_file": {"type": ["string", "null"]}
+      }
+    },
+    "llm": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["provider", "api_key_env", "model", "temperature", "top_p", "timeout_seconds", "max_retries", "retry_backoff_seconds", "fallback_to_rules"],
+      "properties": {
+        "provider": {"type": "string"},
+        "base_url": {"type": ["string", "null"]},
+        "api_key_env": {"type": "string"},
+        "model": {"type": "string"},
+        "temperature": {"type": "number", "minimum": 0, "maximum": 2},
+        "top_p": {"type": "number", "minimum": 0, "maximum": 1},
+        "timeout_seconds": {"type": "integer", "minimum": 1},
+        "max_retries": {"type": "integer", "minimum": 0, "maximum": 5},
+        "retry_backoff_seconds": {"type": "number", "minimum": 0},
+        "fallback_to_rules": {"type": "boolean"}
+      }
+    },
+    "router": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["strategy", "confidence_threshold", "max_advisors_per_turn", "allow_general_route"],
+      "properties": {
+        "strategy": {"type": "string", "enum": ["chain_of_thought", "keyword", "hybrid"]},
+        "confidence_threshold": {"type": "number", "minimum": 0, "maximum": 1},
+        "max_advisors_per_turn": {"type": "integer", "minimum": 1, "maximum": 4},
+        "allow_general_route": {"type": "boolean"}
+      }
+    },
+    "hooks": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["enabled", "emit_events", "event_sinks"],
+      "properties": {
+        "enabled": {"type": "boolean"},
+        "emit_events": {"type": "boolean"},
+        "event_sinks": {"type": "array", "items": {"type": "string", "enum": ["log", "stdout", "memory"]}}
+      }
+    },
+    "feature_flags": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["use_rule_fallback", "structured_outputs", "professional_referral_guardrail", "seasonal_context_injection", "rag_grounding", "token_budget_enforcement"],
+      "properties": {
+        "use_rule_fallback": {"type": "boolean"},
+        "structured_outputs": {"type": "boolean"},
+        "professional_referral_guardrail": {"type": "boolean"},
+        "seasonal_context_injection": {"type": "boolean"},
+        "rag_grounding": {"type": "boolean"},
+        "token_budget_enforcement": {"type": "boolean"}
+      }
+    }
+  }
+}

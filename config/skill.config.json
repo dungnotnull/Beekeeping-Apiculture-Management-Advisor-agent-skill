@@ -1,0 +1,49 @@
+{
+  "skill": {
+    "name": "beekeeping-apiculture-advisor",
+    "version": "1.0.0",
+    "language": "en",
+    "disclaimer_required": true
+  },
+  "runtime": {
+    "mode": "auto",
+    "max_context_tokens": 32000,
+    "max_output_tokens": 2048,
+    "reference_chunk_tokens": 1200,
+    "max_references_per_turn": 4,
+    "log_level": "INFO",
+    "log_format": "json",
+    "log_file": null
+  },
+  "llm": {
+    "provider": "openai_compatible",
+    "base_url": null,
+    "api_key_env": "BEEKEEP_LLM_API_KEY",
+    "model": "gpt-4o-mini",
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "timeout_seconds": 30,
+    "max_retries": 2,
+    "retry_backoff_seconds": 1.5,
+    "fallback_to_rules": true
+  },
+  "router": {
+    "strategy": "chain_of_thought",
+    "confidence_threshold": 0.55,
+    "max_advisors_per_turn": 2,
+    "allow_general_route": true
+  },
+  "hooks": {
+    "enabled": true,
+    "emit_events": true,
+    "event_sinks": ["log"]
+  },
+  "feature_flags": {
+    "use_rule_fallback": true,
+    "structured_outputs": true,
+    "professional_referral_guardrail": true,
+    "seasonal_context_injection": true,
+    "rag_grounding": true,
+    "token_budget_enforcement": true
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "seasonal-action-plan.schema.json",
+  "title": "Seasonal Action Plan",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["hemisphere", "climate", "bands"],
+  "properties": {
+    "hemisphere": {"type": "string", "enum": ["northern", "southern", "unknown"]},
+    "climate": {"type": "string", "enum": ["temperate", "subtropical", "tropical", "unknown"]},
+    "assumed_region_note": {"type": "string"},
+    "bands": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["period", "priority_actions", "key_risks"],
+        "properties": {
+          "period": {"type": "string"},
+          "priority_actions": {"type": "array", "items": {"type": "string"}},
+          "key_risks": {"type": "array", "items": {"type": "string"}},
+          "swarm_risk": {"type": "string", "enum": ["high", "medium", "low", "none"]},
+          "feeding_needed": {"type": "boolean"}
+        }
+      }
+    },
+    "next_immediate_actions": {"type": "array", "items": {"type": "string"}},
+    "disclaimer": {"type": "string"}
+  }
+}

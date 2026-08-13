@@ -1,0 +1,8 @@
+{
+  "use_rule_fallback": true,
+  "structured_outputs": true,
+  "professional_referral_guardrail": true,
+  "seasonal_context_injection": true,
+  "rag_grounding": true,
+  "token_budget_enforcement": true
+}

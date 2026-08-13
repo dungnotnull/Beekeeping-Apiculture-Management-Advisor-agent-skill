@@ -1,0 +1,92 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "advisor-response.schema.json",
+  "title": "Advisor Response Envelope",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["skill", "timestamp", "router", "advisors", "disclaimer", "referral_required", "output"],
+  "properties": {
+    "skill": {"type": "string", "const": "beekeeping-apiculture-advisor"},
+    "timestamp": {"type": "string", "format": "date-time"},
+    "router": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["strategy", "selected", "confidence"],
+      "properties": {
+        "strategy": {"type": "string"},
+        "selected": {"type": "array", "items": {"type": "string"}},
+        "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+        "reasoning": {"type": "string"}
+      }
+    },
+    "advisors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["advisor", "methodology", "references_cited"],
+        "properties": {
+          "advisor": {"type": "string"},
+          "methodology": {"type": "string"},
+          "references_cited": {"type": "array", "items": {"type": "string"}},
+          "result": {"type": "object"},
+          "citations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["id", "citation"],
+              "properties": {
+                "id": {"type": "string"},
+                "citation": {"type": "string"},
+                "full_citation": {"type": "string"},
+                "methodology": {"type": "string"},
+                "operational_principle": {"type": "string"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "disclaimer": {"type": "string", "minLength": 10},
+    "referral_required": {"type": "boolean"},
+    "referral_target": {"type": ["string", "null"]},
+    "fallback_used": {"type": "boolean"},
+    "fallback_reason": {"type": ["string", "null"]},
+    "citations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "citation"],
+        "properties": {
+          "id": {"type": "string"},
+          "citation": {"type": "string"},
+          "full_citation": {"type": "string"},
+          "methodology": {"type": "string"},
+          "operational_principle": {"type": "string"}
+        }
+      }
+    },
+    "output": {
+      "type": "object",
+      "required": ["summary"],
+      "additionalProperties": false,
+      "properties": {
+        "summary": {"type": "string"},
+        "sections": {"type": "array", "items": {"type": "object"}},
+        "next_steps": {"type": "array", "items": {"type": "string"}},
+        "structured": {"type": "object"}
+      }
+    },
+    "token_usage": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "input_tokens": {"type": "integer"},
+        "output_tokens": {"type": "integer"},
+        "references_tokens": {"type": "integer"}
+      }
+    }
+  }
+}

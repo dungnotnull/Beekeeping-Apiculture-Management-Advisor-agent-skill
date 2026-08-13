@@ -1,0 +1,17 @@
+# Beekeeping & Apiculture Management Advisor — runtime dependencies
+#
+# The core runtime is stdlib-only and runs with no installed dependencies.
+# Optional packages below enable richer features; none are required.
+
+# Optional: faster HTTP + retry for the OpenAI-compatible LLM client (stdlib urllib is used by default).
+# httpx>=0.27
+
+# Optional: full JSON Schema validation (a stdlib subset validator is bundled).
+# jsonschema>=4.21
+
+# Optional: richer structured logging.
+# python-json-logger>=2.0
+
+# Optional: for packaging/install as a distribution.
+# build>=1.0
+# setuptools>=68
